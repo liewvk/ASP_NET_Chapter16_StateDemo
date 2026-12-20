@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Browse";
+    string category = (string)ViewData["Category"]!;
+    int pageNumber = (int)ViewData["Page"]!;
+}
+
+<h1>Browse products</h1>
+
+<p>Category: @category | Page: @pageNumber</p>
+
+<a asp-action="Index"
+   asp-route-category="Books"
+   asp-route-page="1">Books</a> |
+
+<a asp-action="Index"
+   asp-route-category="Courses"
+   asp-route-page="1">Courses</a>
+
+@if (pageNumber < 5)
+{
+    <p>
+        <a asp-action="Index"
+           asp-route-category="@category"
+           asp-route-page="@(pageNumber + 1)">
+            Next page
+        </a>
+    </p>
+}

@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Temporary notice";
+}
+<h1>Temporary notice</h1>
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success" role="status">
+        @message
+    </div>
+}
+<form asp-action="Save" method="post">
+    <button class="btn btn-primary">Simulate save</button>
+</form>

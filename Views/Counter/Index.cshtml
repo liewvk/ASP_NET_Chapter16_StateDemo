@@ -1,0 +1,12 @@
+﻿@model int
+@{
+    ViewData["Title"] = "Session counter";
+}
+<h1>Session counter</h1>
+<p>Current count: @Model</p>
+<form asp-action="Increment" method="post">
+    <button class="btn btn-primary">Add one</button>
+</form>
+<form asp-action="Reset" method="post" class="mt-2">
+    <button class="btn btn-secondary">Reset</button>
+</form>

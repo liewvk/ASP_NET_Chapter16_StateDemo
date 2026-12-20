@@ -1,0 +1,81 @@
+﻿@model StateDemo.Models.CartPageModel
+@{
+    ViewData["Title"] = "Shopping cart";
+}
+<h1>Shopping cart</h1>
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-info" role="status">
+        @message
+    </div>
+}
+<h2>Available products</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Product</th><th>Price</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Products)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>$ @item.Price.ToString("F2")</td>
+                    <td>
+                        <form asp-action="Add" method="post">
+                            <input type="hidden" name="id"
+                                   value="@item.Id" />
+                            <button class="btn btn-primary btn-sm">
+                                Add to cart
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<h2>Your cart</h2>
+@if (Model.Lines.Count == 0)
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in Model.Lines)
+                {
+                    <tr>
+                        <td>@line.Product.Name</td>
+                        <td>@line.Quantity</td>
+                        <td>$ @line.Subtotal.ToString("F2")</td>
+                        <td>
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="id"
+                                       value="@line.Product.Id" />
+                                <button class="btn btn-outline-danger btn-sm">
+                                    Remove one
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p><strong>Total: $ @Model.Total.ToString("F2")</strong></p>
+    <form asp-action="Clear" method="post">
+        <button class="btn btn-danger">Clear cart</button>
+    </form>
+}
+<p class="text-muted mt-3">Learning demo only. No checkout.</p>
